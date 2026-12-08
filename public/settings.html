@@ -72,6 +72,20 @@
     </section>
 
     <section class="section">
+      <h2 data-i18n="settings.apiHeading">API access</h2>
+      <p class="hint" data-i18n="settings.apiHint">This app talks to its own backend to read and write your data. Paste the API token you set in the server's .env file (API_TOKEN).</p>
+      <div class="form-row">
+        <div class="field field-note">
+          <label for="api-token-input" data-i18n="settings.apiTokenLabel">API token</label>
+          <input type="password" id="api-token-input" autocomplete="off" />
+        </div>
+        <button type="button" id="save-token-btn" class="btn-primary" data-i18n="settings.saveTokenButton">Save token</button>
+        <button type="button" id="test-connection-btn" data-i18n="settings.testConnectionButton">Test connection</button>
+      </div>
+      <p id="connection-feedback" class="hint"></p>
+    </section>
+
+    <section class="section">
       <h2 data-i18n="settings.backupHeading">Data backup</h2>
       <p class="hint" data-i18n="settings.backupHint">Export a full backup of your data as JSON, or restore from a previously exported file.</p>
       <div class="form-row">

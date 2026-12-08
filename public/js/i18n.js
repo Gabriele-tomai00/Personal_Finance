@@ -111,6 +111,17 @@ const dict = {
     "settings.languageHeading": "Language",
     "settings.languageHint": "Choose the display language for the app.",
     "settings.languageLabel": "Language",
+    "settings.apiHeading": "API access",
+    "settings.apiHint": "This app talks to its own backend to read and write your data. Paste the API token you set in the server's .env file (API_TOKEN).",
+    "settings.apiTokenLabel": "API token",
+    "settings.saveTokenButton": "Save token",
+    "settings.testConnectionButton": "Test connection",
+    "settings.tokenSaved": "Token saved.",
+    "settings.connectionOk": "Connection OK — the token works.",
+    "settings.connectionError": "Connection failed: {message}",
+
+    "errors.unauthorized": "API token missing or invalid. Set it in Settings.",
+    "errors.conflict": "Data was changed elsewhere. Reloading the latest version.",
   },
   it: {
     "nav.brand": "Le mie finanze",
@@ -210,6 +221,17 @@ const dict = {
     "settings.languageHeading": "Lingua",
     "settings.languageHint": "Scegli la lingua di visualizzazione dell'app.",
     "settings.languageLabel": "Lingua",
+    "settings.apiHeading": "Accesso API",
+    "settings.apiHint": "Questa app comunica con il proprio backend per leggere e scrivere i dati. Incolla qui il token API impostato nel file .env del server (API_TOKEN).",
+    "settings.apiTokenLabel": "Token API",
+    "settings.saveTokenButton": "Salva token",
+    "settings.testConnectionButton": "Testa connessione",
+    "settings.tokenSaved": "Token salvato.",
+    "settings.connectionOk": "Connessione OK — il token funziona.",
+    "settings.connectionError": "Connessione non riuscita: {message}",
+
+    "errors.unauthorized": "Token API assente o non valido. Impostalo in Impostazioni.",
+    "errors.conflict": "I dati sono stati modificati altrove. Ricarico la versione più recente.",
   },
 };
 

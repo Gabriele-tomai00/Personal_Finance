@@ -1,6 +1,7 @@
 import { renderNav } from "./nav.js";
 import { t, getLang, setLang, translatePage } from "./i18n.js";
 import * as State from "./state.js";
+import * as Api from "./api.js";
 
 renderNav("settings.html");
 translatePage();
@@ -14,8 +15,13 @@ const exportBtn = document.getElementById("export-btn");
 const importInput = document.getElementById("import-input");
 const importFeedback = document.getElementById("import-feedback");
 const langSelect = document.getElementById("lang-select");
+const apiTokenInput = document.getElementById("api-token-input");
+const saveTokenBtn = document.getElementById("save-token-btn");
+const testConnectionBtn = document.getElementById("test-connection-btn");
+const connectionFeedback = document.getElementById("connection-feedback");
 
 async function init() {
+  apiTokenInput.value = Api.getToken();
   await State.load();
   renderCategories();
   langSelect.value = getLang();
@@ -25,6 +31,8 @@ async function init() {
   exportBtn.addEventListener("click", onExport);
   importInput.addEventListener("change", onImport);
   langSelect.addEventListener("change", () => setLang(langSelect.value));
+  saveTokenBtn.addEventListener("click", onSaveToken);
+  testConnectionBtn.addEventListener("click", onTestConnection);
 
   document.addEventListener("langchange", () => {
     translatePage();
@@ -120,6 +128,23 @@ async function onImport() {
     importFeedback.textContent = t("settings.importError", { message: err.message });
   } finally {
     importInput.value = "";
+  }
+}
+
+function onSaveToken() {
+  Api.setToken(apiTokenInput.value.trim());
+  // Reload so the page re-fetches data with the new token: anything loaded
+  // before the token was set (e.g. on first visit) is a placeholder that
+  // would otherwise conflict with the server's real data on the next save.
+  location.reload();
+}
+
+async function onTestConnection() {
+  try {
+    await Api.getData();
+    connectionFeedback.textContent = t("settings.connectionOk");
+  } catch (err) {
+    connectionFeedback.textContent = t("settings.connectionError", { message: err.message });
   }
 }
 

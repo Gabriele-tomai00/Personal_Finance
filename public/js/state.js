@@ -1,5 +1,6 @@
 import { getData, saveData } from "./api.js";
 import { MONTH_KEYS, DEFAULT_CATEGORIES } from "./constants.js";
+import { t } from "./i18n.js";
 
 let data = null;
 
@@ -18,12 +19,33 @@ function ensureYear(year) {
   return data.years[year];
 }
 
+function handleApiError(err) {
+  if (err.message === "UNAUTHORIZED") {
+    alert(t("errors.unauthorized"));
+    if (!location.pathname.endsWith("settings.html")) location.href = "settings.html";
+  } else if (err.message === "CONFLICT") {
+    alert(t("errors.conflict"));
+    location.reload();
+  } else {
+    throw err;
+  }
+}
+
 async function persist() {
-  await saveData(data);
+  try {
+    data = await saveData(data);
+  } catch (err) {
+    handleApiError(err);
+  }
 }
 
 export async function load() {
-  data = await getData();
+  try {
+    data = await getData();
+  } catch (err) {
+    handleApiError(err);
+    data = { version: 1, updatedAt: new Date().toISOString(), categories: [], years: {} };
+  }
   if (!data.categories) data.categories = [...DEFAULT_CATEGORIES];
   if (!data.years) data.years = {};
   return data;

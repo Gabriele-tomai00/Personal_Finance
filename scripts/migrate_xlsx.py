@@ -5,7 +5,7 @@ Uso:
     python3 migrate_xlsx.py <percorso_xlsx> <anno> <percorso_output_json>
 
 Esempio:
-    python3 migrate_xlsx.py ../spese_personali_2026.xlsx 2026 ../backend/data/finance.json
+    python3 migrate_xlsx.py ../spese_personali_2026.xlsx 2026 ../data/finance.json
 """
 import json
 import sys

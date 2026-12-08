@@ -1,19 +1,18 @@
 import express from "express";
-import cors from "cors";
 import { promises as fs } from "fs";
 import crypto from "crypto";
 import path from "path";
 import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = path.join(__dirname, "data");
+const DATA_DIR = path.join(__dirname, "../data");
 const DATA_FILE = path.join(DATA_DIR, "finance.json");
 const BACKUP_DIR = path.join(DATA_DIR, "backups");
+const PUBLIC_DIR = path.join(__dirname, "../public");
 const MAX_BACKUPS = 10;
 
 const PORT = process.env.PORT || 3000;
 const API_TOKEN = process.env.API_TOKEN;
-const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || "*";
 
 if (!API_TOKEN) {
   console.error("Missing API_TOKEN environment variable.");
@@ -50,8 +49,8 @@ async function pruneBackups() {
 }
 
 const app = express();
-app.use(cors({ origin: ALLOWED_ORIGIN }));
 app.use(express.json({ limit: "5mb" }));
+app.use(express.static(PUBLIC_DIR));
 
 app.get("/api/health", (req, res) => res.json({ ok: true }));
 
@@ -91,5 +90,5 @@ app.put("/api/data", checkAuth, async (req, res) => {
 });
 
 ensureDataFile().then(() => {
-  app.listen(PORT, () => console.log(`Finance API listening on port ${PORT}`));
+  app.listen(PORT, () => console.log(`Personal Finance app listening on port ${PORT}`));
 });

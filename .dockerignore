@@ -1,0 +1,5 @@
+.git
+data
+server/node_modules
+.env
+*.xlsx

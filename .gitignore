@@ -1,13 +1,17 @@
-# Personal financial data - lives only on the Synology NAS, never in the repo
-backend/data/*.json
-backend/data/backups/
+# Personal financial data - lives only on the server, never committed in plaintext
+data/finance.json
+data/backups/
+
+# Encryption key for the optional encrypted GitHub backup (see scripts/encrypt-backup.sh).
+# Keep this only on the server and in your password manager - never commit it.
+data/finance.key
 
 # Source spreadsheet - contains real personal financial data
 spese_personali_2026.xlsx
 
-# Backend runtime
-backend/node_modules/
-backend/.env
+# Server runtime
+server/node_modules/
+.env
 
 # OS / editor
 .DS_Store
