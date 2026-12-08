@@ -1,0 +1,14 @@
+# Personal financial data - lives only on the Synology NAS, never in the repo
+backend/data/*.json
+backend/data/backups/
+
+# Source spreadsheet - contains real personal financial data
+spese_personali_2026.xlsx
+
+# Backend runtime
+backend/node_modules/
+backend/.env
+
+# OS / editor
+.DS_Store
+.claude/settings.local.json

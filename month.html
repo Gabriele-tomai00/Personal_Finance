@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("finance_theme");
+      if (savedTheme === "light") document.documentElement.setAttribute("data-theme", "light");
+    } catch (e) {}
+  </script>
+  <title data-i18n="pages.month.title">Monthly expenses · My Finances</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="container">
+    <div class="page-title">
+      <h1 id="page-heading">Month</h1>
+      <div class="toolbar">
+        <button type="button" id="prev-month" data-i18n="month.prev">&larr; Prev month</button>
+        <div class="field">
+          <label for="month-select" data-i18n="common.month">Month</label>
+          <select id="month-select"></select>
+        </div>
+        <div class="field">
+          <label for="year-select" data-i18n="common.year">Year</label>
+          <select id="year-select"></select>
+        </div>
+        <button type="button" id="next-month" data-i18n="month.next">Next month &rarr;</button>
+      </div>
+    </div>
+
+    <form id="expense-form" class="form-row">
+      <div class="field">
+        <label for="amount-input" data-i18n="common.amountEuro">Amount (€)</label>
+        <input type="number" id="amount-input" step="0.01" min="0.01" placeholder="0.00" required />
+      </div>
+      <div class="field">
+        <label for="category-select" data-i18n="common.category">Category</label>
+        <select id="category-select"></select>
+      </div>
+      <div class="field field-note">
+        <label for="note-input" data-i18n="common.note">Note</label>
+        <input type="text" id="note-input" data-i18n-placeholder="month.notePlaceholder" placeholder="Description (optional)" />
+      </div>
+      <button type="submit" class="btn-primary" data-i18n="month.addButton">Add expense</button>
+      <button type="button" id="paste-btn" class="btn-icon" title="No expense copied">📥 Paste</button>
+    </form>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th class="num" data-i18n="common.amount">Amount</th>
+            <th data-i18n="common.category">Category</th>
+            <th data-i18n="common.note">Note</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="expenses-body"></tbody>
+        <tfoot>
+          <tr class="total-row">
+            <td class="num" id="month-total">—</td>
+            <td colspan="3" data-i18n="common.monthTotal">Month total</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </main>
+
+  <script type="module" src="js/month.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("finance_theme");
+      if (savedTheme === "light") document.documentElement.setAttribute("data-theme", "light");
+    } catch (e) {}
+  </script>
+  <title data-i18n="pages.income.title">Income · My Finances</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="container">
+    <div class="page-title">
+      <h1 data-i18n="income.heading">Income</h1>
+      <div class="toolbar">
+        <div class="field">
+          <label for="year-select" data-i18n="common.year">Year</label>
+          <select id="year-select"></select>
+        </div>
+      </div>
+    </div>
+
+    <form id="income-form" class="form-row">
+      <div class="field">
+        <label for="month-select" data-i18n="common.month">Month</label>
+        <select id="month-select"></select>
+      </div>
+      <div class="field">
+        <label for="amount-input" data-i18n="common.amountEuro">Amount (€)</label>
+        <input type="number" id="amount-input" step="0.01" min="0.01" placeholder="0.00" required />
+      </div>
+      <div class="field field-note">
+        <label for="description-input" data-i18n="common.description">Description</label>
+        <input type="text" id="description-input" data-i18n-placeholder="income.descriptionPlaceholder" placeholder="e.g. Salary" />
+      </div>
+      <div class="field">
+        <label for="date-input" data-i18n="income.dateLabel">Date (optional)</label>
+        <input type="text" id="date-input" data-i18n-placeholder="income.datePlaceholder" placeholder="e.g. Jun 15" />
+      </div>
+      <button type="submit" class="btn-primary" data-i18n="income.addButton">Add income</button>
+    </form>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="income.colMonth">Month</th>
+            <th class="num" data-i18n="income.colAmount">Amount</th>
+            <th data-i18n="income.colDescription">Description</th>
+            <th data-i18n="income.colDate">Date</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="income-body"></tbody>
+        <tfoot>
+          <tr class="total-row">
+            <td></td>
+            <td class="num" id="year-total">—</td>
+            <td colspan="3" data-i18n="income.yearTotal">Year total</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </main>
+
+  <script type="module" src="js/income.js"></script>
+</body>
+</html>

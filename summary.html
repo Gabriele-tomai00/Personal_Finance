@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("finance_theme");
+      if (savedTheme === "light") document.documentElement.setAttribute("data-theme", "light");
+    } catch (e) {}
+  </script>
+  <title data-i18n="pages.summary.title">Expense summary · My Finances</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="container container-wide">
+    <div class="page-title">
+      <h1 data-i18n="summary.heading">Expense summary</h1>
+      <div class="toolbar">
+        <div class="field">
+          <label for="year-select" data-i18n="common.year">Year</label>
+          <select id="year-select"></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr id="summary-header"></tr>
+        </thead>
+        <tbody id="summary-body"></tbody>
+        <tfoot id="summary-footer"></tfoot>
+      </table>
+    </div>
+  </main>
+
+  <script type="module" src="js/summary.js"></script>
+</body>
+</html>

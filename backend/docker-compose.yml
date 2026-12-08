@@ -1,0 +1,13 @@
+services:
+  finance-api:
+    build: .
+    container_name: personal-finance-api
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - API_TOKEN=${API_TOKEN}
+      - ALLOWED_ORIGIN=${ALLOWED_ORIGIN}
+    volumes:
+      - ./data:/app/data
